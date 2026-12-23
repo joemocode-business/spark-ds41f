@@ -456,7 +456,7 @@
       "benchmark_reference": "manifests/benchmarks/2026-12-09-spark-ds41f-1209-switched3.json"
     },
     "tp3-triangle-4k": {
-      "notes": "TP3 on a stock 4 KiB-page kernel without Memory Saver: 256K ctx, 4,096 batched budget, 2.20 GiB KV pool, and TP3 calibrated adaptive verification curve.",
+      "notes": "TP3 on a stock 4 KiB-page kernel without Memory Saver: 256K ctx, 4,096 batched budget, TP3 calibrated adaptive verification curve. 2026-12-23: seqs 8->16 with the KV pool doubled to 4.43 GiB so 16 full-262K contexts still fit (owner decision; unqualified vs the 1209 benchmark reference).",
       "extends": "tp3-triangle",
       "engram_on_disk": true,
       "host": {
@@ -469,8 +469,8 @@
       "sizing": {
         "max_model_len": 262144,
         "max_num_batched_tokens": 4096,
-        "kv_cache_memory_bytes": 2362232012,
-        "max_num_seqs": 8
+        "kv_cache_memory_bytes": 4724464024,
+        "max_num_seqs": 16
       },
       "environment": {
         "PYTORCH_CUDA_ALLOC_CONF": "garbage_collection_threshold:0.6"
